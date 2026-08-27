@@ -1,0 +1,20 @@
+{
+  "info": { "name": "DevFolio API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "access", "value": "" },
+    { "key": "slug", "value": "designing-apis-people-enjoy-using" }
+  ],
+  "item": [
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"owner\",\n  \"password\": \"OwnerDemo123!\"\n}" }, "url": "{{baseUrl}}/auth/login/" } },
+    { "name": "Profile", "request": { "method": "GET", "url": "{{baseUrl}}/profile/" } },
+    { "name": "Projects", "request": { "method": "GET", "url": "{{baseUrl}}/projects/" } },
+    { "name": "Posts", "request": { "method": "GET", "url": "{{baseUrl}}/posts/" } },
+    { "name": "Post detail", "request": { "method": "GET", "url": "{{baseUrl}}/posts/{{slug}}/" } },
+    { "name": "Like toggle", "request": { "method": "POST", "header": [{ "key": "X-Visitor-Id", "value": "postman-visitor" }], "url": "{{baseUrl}}/posts/{{slug}}/like/" } },
+    { "name": "Approved comments", "request": { "method": "GET", "url": "{{baseUrl}}/posts/{{slug}}/comments/" } },
+    { "name": "Contact create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Visitor\",\n  \"email\": \"visitor@example.com\",\n  \"subject\": \"Hello\",\n  \"message\": \"I would like to discuss a project with you.\"\n}" }, "url": "{{baseUrl}}/contact/" } },
+    { "name": "Dashboard stats", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access}}" }], "url": "{{baseUrl}}/dashboard/stats/" } },
+    { "name": "Create post (owner)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{access}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"A new post title\",\n  \"excerpt\": \"A concise excerpt for this post.\",\n  \"content\": \"This is a long enough body for a published or draft post in the API.\",\n  \"category\": 1,\n  \"status\": \"DRAFT\",\n  \"tags\": [1, 2]\n}" }, "url": "{{baseUrl}}/posts/" } }
+  ]
+}

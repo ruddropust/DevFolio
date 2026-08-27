@@ -1,0 +1,4 @@
+export function ErrorState({ message = "Something went wrong.", onRetry }) { return <div className="state"><p className="error">{message}</p>{onRetry && <button className="button button-secondary" onClick={onRetry}>Try again</button>}</div>; }
+export function EmptyState({ message = "Nothing here yet." }) { return <div className="state"><p>{message}</p></div>; }
+export function LoadingGrid({ count = 3 }) { return <div className="grid-3">{Array.from({ length: count }).map((_, index) => <div className="skeleton" key={index} />)}</div>; }
+export function Pagination({ count, page, onChange }) { const pages = Math.max(1, Math.ceil((count || 0) / 6)); if (pages < 2) return null; return <div className="pagination">{Array.from({ length: pages }, (_, index) => index + 1).map((value) => <button key={value} className={value === page ? "active" : ""} onClick={() => onChange(value)} aria-label={`Page ${value}`}>{value}</button>)}</div>; }
